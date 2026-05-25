@@ -1,0 +1,78 @@
+{
+  "database": {
+    "id": 1,
+    "name": "Production DB",
+    "engine": "PostgreSQL"
+  },
+  "tables": [
+    {
+      "id": "users",
+      "name": "users",
+      "displayName": "ユーザー",
+      "schema": "public",
+      "rowCount": 12500,
+      "columns": [
+        { "name": "id",         "displayName": "ID",               "type": "integer",   "primaryKey": true,  "nullable": false },
+        { "name": "name",       "displayName": "氏名",             "type": "varchar",   "primaryKey": false, "nullable": false },
+        { "name": "email",      "displayName": "メールアドレス",   "type": "varchar",   "primaryKey": false, "nullable": false },
+        { "name": "age",        "displayName": "年齢",             "type": "integer",   "primaryKey": false, "nullable": true  },
+        { "name": "country",    "displayName": "国",               "type": "varchar",   "primaryKey": false, "nullable": true  },
+        { "name": "created_at", "displayName": "登録日時",         "type": "timestamp", "primaryKey": false, "nullable": false }
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "orders",
+      "displayName": "注文",
+      "schema": "public",
+      "rowCount": 48200,
+      "columns": [
+        { "name": "id",           "displayName": "注文ID",   "type": "integer",   "primaryKey": true,  "nullable": false },
+        { "name": "user_id",      "displayName": "ユーザーID", "type": "integer", "primaryKey": false, "nullable": false },
+        { "name": "status",       "displayName": "ステータス","type": "varchar",   "primaryKey": false, "nullable": false },
+        { "name": "total_amount", "displayName": "合計金額", "type": "numeric",   "primaryKey": false, "nullable": false },
+        { "name": "created_at",   "displayName": "注文日時", "type": "timestamp", "primaryKey": false, "nullable": false }
+      ]
+    },
+    {
+      "id": "order_items",
+      "name": "order_items",
+      "displayName": "注文明細",
+      "schema": "public",
+      "rowCount": 156000,
+      "columns": [
+        { "name": "id",         "displayName": "明細ID", "type": "integer", "primaryKey": true,  "nullable": false },
+        { "name": "order_id",   "displayName": "注文ID", "type": "integer", "primaryKey": false, "nullable": false },
+        { "name": "product_id", "displayName": "商品ID", "type": "integer", "primaryKey": false, "nullable": false },
+        { "name": "quantity",   "displayName": "数量",   "type": "integer", "primaryKey": false, "nullable": false },
+        { "name": "unit_price", "displayName": "単価",   "type": "numeric", "primaryKey": false, "nullable": false }
+      ]
+    },
+    {
+      "id": "products",
+      "name": "products",
+      "displayName": "商品",
+      "schema": "public",
+      "rowCount": 3200,
+      "columns": [
+        { "name": "id",             "displayName": "商品ID",  "type": "integer", "primaryKey": true,  "nullable": false },
+        { "name": "name",           "displayName": "商品名",  "type": "varchar", "primaryKey": false, "nullable": false },
+        { "name": "category_id",    "displayName": "カテゴリID", "type": "integer", "primaryKey": false, "nullable": true },
+        { "name": "price",          "displayName": "価格",    "type": "numeric", "primaryKey": false, "nullable": false },
+        { "name": "stock_quantity", "displayName": "在庫数",  "type": "integer", "primaryKey": false, "nullable": false }
+      ]
+    },
+    {
+      "id": "categories",
+      "name": "categories",
+      "displayName": "カテゴリ",
+      "schema": "public",
+      "rowCount": 24,
+      "columns": [
+        { "name": "id",        "displayName": "カテゴリID",   "type": "integer", "primaryKey": true,  "nullable": false },
+        { "name": "name",      "displayName": "カテゴリ名",   "type": "varchar", "primaryKey": false, "nullable": false },
+        { "name": "parent_id", "displayName": "親カテゴリID", "type": "integer", "primaryKey": false, "nullable": true  }
+      ]
+    }
+  ]
+}
