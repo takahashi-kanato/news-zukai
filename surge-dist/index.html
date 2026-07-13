@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ニュース図解アプリ — 紹介スライド</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Hiragino Sans"', '"BIZ UDPGothic"', '"Yu Gothic UI"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#eef2ff',
+              100: '#dce6ff',
+              500: '#3b5bdb',
+              700: '#2d3f6a',
+              900: '#1a2744',
+            },
+            surface: {
+              bg:   '#f5f3ee',
+              card: '#fdfcfb',
+              muted:'#f0ede7',
+            },
+            ink: {
+              DEFAULT: '#252424',
+              muted:   '#736f67',
+              border:  '#e8e4dd',
+            },
+          },
+          keyframes: {
+            'fade-up': {
+              '0%':   { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fade-up 0.5s ease forwards',
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* section divider */
+    section + section { border-top: 1px solid #e8e4dd; }
+    /* code inline */
+    code { background: #f0ede7; padding: 1px 6px; border-radius: 4px; font-size: .85em; }
+    /* screenshot shadow */
+    .ss-frame { border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.10); border: 1px solid #e8e4dd; }
+    .ss-frame img { display: block; width: 100%; }
+    /* flow arrow */
+    .flow-arrow { position: absolute; top: 50%; transform: translateY(-50%); color: #3b5bdb; font-size: 1.25rem; }
+  </style>
+</head>
+<body class="bg-surface-bg text-ink font-sans antialiased">
+
+<!-- ===== NAV DOTS ===== -->
+<nav class="fixed right-5 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-50" aria-label="ナビ">
+  <button onclick="goto(0)" data-dot="0" class="dot size-2.5 rounded-full bg-ink-border hover:bg-brand-700 transition-all hover:scale-125 focus:outline-none"></button>
+  <button onclick="goto(1)" data-dot="1" class="dot size-2.5 rounded-full bg-ink-border hover:bg-brand-700 transition-all hover:scale-125 focus:outline-none"></button>
+  <button onclick="goto(2)" data-dot="2" class="dot size-2.5 rounded-full bg-ink-border hover:bg-brand-700 transition-all hover:scale-125 focus:outline-none"></button>
+  <button onclick="goto(3)" data-dot="3" class="dot size-2.5 rounded-full bg-ink-border hover:bg-brand-700 transition-all hover:scale-125 focus:outline-none"></button>
+  <button onclick="goto(4)" data-dot="4" class="dot size-2.5 rounded-full bg-ink-border hover:bg-brand-700 transition-all hover:scale-125 focus:outline-none"></button>
+  <button onclick="goto(5)" data-dot="5" class="dot size-2.5 rounded-full bg-ink-border hover:bg-brand-700 transition-all hover:scale-125 focus:outline-none"></button>
+</nav>
+
+<!-- ===== SLIDE 1 : カバー ===== -->
+<section id="s0" class="min-h-screen flex flex-col justify-center items-center px-8 py-16 relative">
+  <span class="absolute top-6 right-10 text-xs font-semibold tracking-widest text-ink-muted">01 / 06</span>
+  <div class="w-full max-w-3xl">
+    <p class="text-xs font-bold tracking-[.14em] uppercase text-brand-500 mb-3">
+      Next.js 16 × shadcn/ui × Tailwind CSS v4
+    </p>
+    <h1 class="text-5xl sm:text-7xl font-extrabold leading-tight tracking-tight text-brand-700">
+      ニュース図解
+    </h1>
+    <p class="mt-4 text-lg sm:text-xl text-ink-muted leading-relaxed max-w-xl">
+      RSS フィードから最新ニュースを収集・閲覧し、<br class="hidden sm:block" />
+      Cursor エージェント向け図解プロンプトをワンクリックで生成する<br class="hidden sm:block" />
+      <span class="font-semibold text-ink">4 ペイン Web アプリ</span>
+    </p>
+
+    <!-- tag row -->
+    <div class="flex flex-wrap gap-2 mt-7">
+      <span class="px-4 py-1.5 rounded-full border border-ink-border bg-surface-card text-sm text-ink-muted">🗞️ 20+ ニュースソース</span>
+      <span class="px-4 py-1.5 rounded-full border border-ink-border bg-surface-card text-sm text-ink-muted">🔍 キーワードフィルター</span>
+      <span class="px-4 py-1.5 rounded-full border border-ink-border bg-surface-card text-sm text-ink-muted">✨ 図解プロンプト生成</span>
+      <span class="px-4 py-1.5 rounded-full border border-ink-border bg-surface-card text-sm text-ink-muted">🌙 ダークモード対応</span>
+      <span class="px-4 py-1.5 rounded-full border border-ink-border bg-surface-card text-sm text-ink-muted">📡 RSS リアルタイム取得</span>
+    </div>
+
+    <!-- mini 4-pane preview -->
+    <div class="mt-10 grid grid-cols-4 gap-2 select-none">
+      <div class="bg-brand-700 text-white rounded-xl p-4 text-center">
+        <div class="text-2xl mb-2">📰</div>
+        <div class="text-[11px] font-bold tracking-wider uppercase opacity-70">Pane 1</div>
+        <div class="text-sm font-semibold mt-1">ソース</div>
+      </div>
+      <div class="bg-brand-500 text-white rounded-xl p-4 text-center">
+        <div class="text-2xl mb-2">📋</div>
+        <div class="text-[11px] font-bold tracking-wider uppercase opacity-70">Pane 2</div>
+        <div class="text-sm font-semibold mt-1">一覧</div>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-4 text-center">
+        <div class="text-2xl mb-2">👁️</div>
+        <div class="text-[11px] font-bold tracking-wider uppercase text-brand-500">Pane 3</div>
+        <div class="text-sm font-semibold text-brand-700 mt-1">プレビュー</div>
+      </div>
+      <div class="bg-brand-100 border border-brand-500/30 rounded-xl p-4 text-center">
+        <div class="text-2xl mb-2">🤖</div>
+        <div class="text-[11px] font-bold tracking-wider uppercase text-brand-500">Pane 4</div>
+        <div class="text-sm font-semibold text-brand-700 mt-1">図解 AI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 2 : 作った経緯 ===== -->
+<section id="s1" class="min-h-screen flex flex-col justify-center items-center px-8 py-16 relative">
+  <span class="absolute top-6 right-10 text-xs font-semibold tracking-widest text-ink-muted">02 / 06</span>
+  <div class="w-full max-w-3xl">
+    <div class="w-10 h-[3px] bg-brand-500 rounded-full mb-6"></div>
+    <p class="text-xs font-bold tracking-[.14em] uppercase text-brand-500 mb-2">Background</p>
+    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-700 mb-8">作った経緯</h2>
+
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="bg-surface-card border border-ink-border rounded-xl p-6 shadow-sm">
+        <div class="size-12 rounded-full bg-brand-100 flex items-center justify-center text-2xl mb-4">☕</div>
+        <h3 class="text-base font-semibold text-brand-700 mb-2">きっかけ</h3>
+        <p class="text-sm text-ink leading-relaxed">同僚とのニュース読み会を定期開催するにあたって、「今日どのニュースが旬か」を手早くチェックできるツールが必要になった。</p>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-6 shadow-sm">
+        <div class="size-12 rounded-full bg-brand-100 flex items-center justify-center text-2xl mb-4">😩</div>
+        <h3 class="text-base font-semibold text-brand-700 mb-2">既存ツールの不満</h3>
+        <p class="text-sm text-ink leading-relaxed">複数のニュースサイトを個別に開いて確認するのは手間がかかる。読み会の話題選びに時間がかかりすぎていた。</p>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-6 shadow-sm">
+        <div class="size-12 rounded-full bg-brand-100 flex items-center justify-center text-2xl mb-4">💡</div>
+        <h3 class="text-base font-semibold text-brand-700 mb-2">解決策のアイデア</h3>
+        <p class="text-sm text-ink leading-relaxed">RSS を一か所に集め、記事を選んだ瞬間に「図解プロンプト」を自動生成すれば、Cursor で図解を即作れる。</p>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-6 shadow-sm">
+        <div class="size-12 rounded-full bg-brand-100 flex items-center justify-center text-2xl mb-4">🚀</div>
+        <h3 class="text-base font-semibold text-brand-700 mb-2">このアプリで実現</h3>
+        <p class="text-sm text-ink leading-relaxed">NHK・朝日・Yahoo!・ITmedia など 20+ ソースを 4 ペイン UI で一元管理。記事選択 → プロンプトコピー → Cursor 貼付けの 3 ステップ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 3 : アプリ構造図 ===== -->
+<section id="s2" class="min-h-screen flex flex-col justify-center items-center px-8 py-16 relative">
+  <span class="absolute top-6 right-10 text-xs font-semibold tracking-widest text-ink-muted">03 / 06</span>
+  <div class="w-full max-w-3xl">
+    <div class="w-10 h-[3px] bg-brand-500 rounded-full mb-6"></div>
+    <p class="text-xs font-bold tracking-[.14em] uppercase text-brand-500 mb-2">Architecture</p>
+    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-700 mb-8">4 ペイン構造図</h2>
+
+    <!-- Data flow -->
+    <div class="bg-surface-card border border-ink-border rounded-2xl p-6 mb-6 shadow-sm">
+      <p class="text-xs font-bold tracking-widest uppercase text-ink-muted mb-5">データフロー</p>
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <!-- RSS Sources -->
+        <div class="flex flex-col gap-1.5">
+          <div class="px-3 py-1.5 rounded-lg bg-surface-muted border border-ink-border text-xs font-semibold text-center">NHK RSS</div>
+          <div class="px-3 py-1.5 rounded-lg bg-surface-muted border border-ink-border text-xs font-semibold text-center">朝日 RSS</div>
+          <div class="px-3 py-1.5 rounded-lg bg-surface-muted border border-ink-border text-xs font-semibold text-center">ITmedia …</div>
+        </div>
+        <!-- arrow 1 -->
+        <div class="text-brand-500 font-bold text-xl">→</div>
+        <!-- Route Handler -->
+        <div class="px-4 py-3 rounded-xl bg-brand-700 text-white text-xs font-bold text-center leading-tight">
+          Next.js<br/>Route Handler<br/><span class="font-normal opacity-75">rss-parser</span>
+        </div>
+        <!-- arrow 2 -->
+        <div class="text-brand-500 font-bold text-xl">→</div>
+        <!-- Pane 2 -->
+        <div class="px-4 py-3 rounded-xl bg-brand-500 text-white text-xs font-bold text-center leading-tight">
+          Pane 2<br/>記事一覧<br/><span class="font-normal opacity-75">pubDate 降順</span>
+        </div>
+        <!-- arrow 3 -->
+        <div class="text-brand-500 font-bold text-xl">→</div>
+        <!-- Pane 3 + 4 -->
+        <div class="flex flex-col gap-2">
+          <div class="px-4 py-2 rounded-xl bg-surface-card border-2 border-brand-500 text-xs font-bold text-brand-700 text-center">
+            Pane 3<br/><span class="font-normal text-ink-muted">プレビュー</span>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-brand-100 border border-brand-500/30 text-xs font-bold text-brand-700 text-center">
+            Pane 4<br/><span class="font-normal text-ink-muted">図解 AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 pane cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-brand-700 text-white rounded-xl p-4">
+        <div class="text-[10px] font-bold tracking-[.1em] uppercase opacity-60 mb-1">Pane 1</div>
+        <div class="text-sm font-bold mb-1">ニュースサイト</div>
+        <div class="text-[11px] opacity-75 leading-snug">カテゴリ別ソース一覧・全まとめビュー</div>
+      </div>
+      <div class="bg-brand-500 text-white rounded-xl p-4">
+        <div class="text-[10px] font-bold tracking-[.1em] uppercase opacity-60 mb-1">Pane 2</div>
+        <div class="text-sm font-bold mb-1">記事一覧</div>
+        <div class="text-[11px] opacity-75 leading-snug">見出し＋スニペット・キーワード検索</div>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-4">
+        <div class="text-[10px] font-bold tracking-[.1em] uppercase text-brand-500 mb-1">Pane 3</div>
+        <div class="text-sm font-bold text-brand-700 mb-1">プレビュー</div>
+        <div class="text-[11px] text-ink-muted leading-snug">記事本文・画像・元 URL 表示</div>
+      </div>
+      <div class="bg-brand-100 border border-brand-500/30 rounded-xl p-4">
+        <div class="text-[10px] font-bold tracking-[.1em] uppercase text-brand-500 mb-1">Pane 4</div>
+        <div class="text-sm font-bold text-brand-700 mb-1">図解プロンプト</div>
+        <div class="text-[11px] text-ink-muted leading-snug">タイプ選択・プロンプト生成・コピー</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4 : スクリーンショット ===== -->
+<section id="s3" class="py-20 px-8 flex flex-col items-center relative">
+  <span class="absolute top-6 right-10 text-xs font-semibold tracking-widest text-ink-muted">04 / 06</span>
+  <div class="w-full max-w-3xl">
+    <div class="w-10 h-[3px] bg-brand-500 rounded-full mb-6"></div>
+    <p class="text-xs font-bold tracking-[.14em] uppercase text-brand-500 mb-2">App Screenshots</p>
+    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-700 mb-8">アプリの画面</h2>
+
+    <div class="flex flex-col gap-8">
+      <div>
+        <p class="text-[11px] font-bold tracking-widest uppercase text-ink-muted mb-3">① 初期表示（ソース未選択）</p>
+        <div class="ss-frame"><img src="app-full.png" alt="アプリ初期表示" loading="lazy" /></div>
+      </div>
+      <div>
+        <p class="text-[11px] font-bold tracking-widest uppercase text-ink-muted mb-3">② 全まとめ — ニュース一覧取得後</p>
+        <div class="ss-frame"><img src="app-list.png" alt="全まとめ表示" loading="lazy" /></div>
+      </div>
+      <div>
+        <p class="text-[11px] font-bold tracking-widest uppercase text-ink-muted mb-3">③ 記事選択 → プレビュー＋図解プロンプト自動生成</p>
+        <div class="ss-frame"><img src="app-article.png" alt="記事選択と図解プロンプト" loading="lazy" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 5 : 工夫したポイント ===== -->
+<section id="s4" class="min-h-screen flex flex-col justify-center items-center px-8 py-16 relative">
+  <span class="absolute top-6 right-10 text-xs font-semibold tracking-widest text-ink-muted">05 / 06</span>
+  <div class="w-full max-w-3xl">
+    <div class="w-10 h-[3px] bg-brand-500 rounded-full mb-6"></div>
+    <p class="text-xs font-bold tracking-[.14em] uppercase text-brand-500 mb-2">Highlights</p>
+    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-700 mb-8">工夫したポイント</h2>
+
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="bg-surface-card border border-ink-border rounded-xl p-5 shadow-sm">
+        <div class="size-11 rounded-full bg-brand-100 flex items-center justify-center text-xl mb-3">⚡</div>
+        <h3 class="text-sm font-bold text-brand-700 mb-1">並列 RSS 取得</h3>
+        <p class="text-xs text-ink leading-relaxed"><code>Promise.allSettled</code> で全ソースを並列フェッチ。1 つ失敗しても他は表示。</p>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-5 shadow-sm">
+        <div class="size-11 rounded-full bg-brand-100 flex items-center justify-center text-xl mb-3">🎨</div>
+        <h3 class="text-sm font-bold text-brand-700 mb-1">4 ペインレイアウト</h3>
+        <p class="text-xs text-ink leading-relaxed">shadcn/ui Sidebar + SidebarInset 構成。Pane 1 は Cmd+B で全高トグル。</p>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-5 shadow-sm">
+        <div class="size-11 rounded-full bg-brand-100 flex items-center justify-center text-xl mb-3">🤖</div>
+        <h3 class="text-sm font-bold text-brand-700 mb-1">図解プロンプト設計</h3>
+        <p class="text-xs text-ink leading-relaxed">タイトル・URL・画像 URL・指示メモを構造化。Cursor に貼るだけで Mermaid.js 入り HTML が完成。</p>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-5 shadow-sm">
+        <div class="size-11 rounded-full bg-brand-100 flex items-center justify-center text-xl mb-3">💾</div>
+        <h3 class="text-sm font-bold text-brand-700 mb-1">localStorage 永続化</h3>
+        <p class="text-xs text-ink leading-relaxed">ピン留め・非表示・キーワードを localStorage に保存。リロード後も設定維持。</p>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-5 shadow-sm">
+        <div class="size-11 rounded-full bg-brand-100 flex items-center justify-center text-xl mb-3">🌙</div>
+        <h3 class="text-sm font-bold text-brand-700 mb-1">ダークモード対応</h3>
+        <p class="text-xs text-ink leading-relaxed">ライト / ダーク / システム連動の 3 択。CSS 変数（oklch）でトークンを一元管理。</p>
+      </div>
+      <div class="bg-surface-card border border-ink-border rounded-xl p-5 shadow-sm">
+        <div class="size-11 rounded-full bg-brand-100 flex items-center justify-center text-xl mb-3">🔍</div>
+        <h3 class="text-sm font-bold text-brand-700 mb-1">キーワード二段活用</h3>
+        <p class="text-xs text-ink leading-relaxed">「ハイライト」と「フィルター」を切替可能。重要ニュースを可視化しながら絞り込み。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6 : 苦戦したポイント ===== -->
+<section id="s5" class="min-h-screen flex flex-col justify-center items-center px-8 py-16 bg-brand-700 relative">
+  <span class="absolute top-6 right-10 text-xs font-semibold tracking-widest text-white/40">06 / 06</span>
+  <div class="w-full max-w-3xl">
+    <div class="w-10 h-[3px] bg-brand-500 rounded-full mb-6"></div>
+    <p class="text-xs font-bold tracking-[.14em] uppercase text-brand-500 mb-2">Challenges</p>
+    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-8">苦戦したポイント</h2>
+
+    <div class="flex flex-col gap-4">
+      <div class="flex gap-4 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+        <div class="text-2xl flex-shrink-0 mt-0.5">🌐</div>
+        <div>
+          <h3 class="text-sm font-bold text-white mb-1">CORS と RSS フェッチ</h3>
+          <p class="text-xs text-white/75 leading-relaxed">ブラウザから直接 RSS を取得すると CORS にブロックされる。Next.js Route Handler（サーバーサイド）で <code class="bg-white/20">rss-parser</code> を使うアーキテクチャに変更。</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+        <div class="text-2xl flex-shrink-0 mt-0.5">📄</div>
+        <div>
+          <h3 class="text-sm font-bold text-white mb-1">記事本文スクレイピングの精度</h3>
+          <p class="text-xs text-white/75 leading-relaxed">cheerio でスクレイピングするとサイトごとにセレクタが違い、広告が本文に混入。ヒューリスティックなテキスト抽出ロジックを試行錯誤。</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+        <div class="text-2xl flex-shrink-0 mt-0.5">🔄</div>
+        <div>
+          <h3 class="text-sm font-bold text-white mb-1">shadcn base（Base UI）への移行</h3>
+          <p class="text-xs text-white/75 leading-relaxed">通常の Radix UI ベースとは API が異なり、<code class="bg-white/20">asChild</code> が使えず <code class="bg-white/20">render</code> prop に書き換える必要があった。</p>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+        <div class="text-2xl flex-shrink-0 mt-0.5">🏗️</div>
+        <div>
+          <h3 class="text-sm font-bold text-white mb-1">Pane 4 の開閉状態設計</h3>
+          <p class="text-xs text-white/75 leading-relaxed">記事選択で自動展開・手動クローズ後は再展開しない状態管理が複雑。<code class="bg-white/20">pane4ManuallyClosed</code> フラグと selectedItem の組み合わせで解決。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('section[id^="s"]');
+  const dots = document.querySelectorAll('.dot');
+
+  function goto(i) {
+    slides[i].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const i = Array.from(slides).indexOf(e.target);
+        dots.forEach((d, j) => {
+          d.classList.toggle('bg-brand-700', i === j);
+          d.classList.toggle('scale-125', i === j);
+          d.classList.toggle('bg-ink-border', i !== j);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  slides.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ニュース図解 — アプリ紹介</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== Design tokens (app の globals.css から移植) ===== */
+    :root {
+      --background:       #f5f3ee;
+      --foreground:       #252424;
+      --card:             #fdfcfb;
+      --card-foreground:  #252424;
+      --primary:          #2d3f6a;
+      --primary-fg:       #f0f4fc;
+      --muted:            #f0ede7;
+      --muted-fg:         #736f67;
+      --border:           #e8e4dd;
+      --accent:           #3b5bdb;
+      --accent-light:     #dce6ff;
+      --radius:           10px;
+      --font-sans: "Inter", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", system-ui, sans-serif;
+    }
+
+    /* ===== Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font-sans); background: var(--background); color: var(--foreground); scroll-behavior: smooth; }
+    body { min-height: 100vh; }
+    img { display: block; max-width: 100%; border-radius: var(--radius); }
+
+    /* ===== Slide container ===== */
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 64px 40px;
+      position: relative;
+    }
+    .slide-inner {
+      width: 100%;
+      max-width: 860px;
+    }
+    @media (max-width: 768px) {
+      .slide { padding: 40px 24px; }
+    }
+
+    /* ===== Divider ===== */
+    .slide + .slide {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== Slide numbers ===== */
+    .slide-number {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted-fg);
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== Typography ===== */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    p, li {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--foreground);
+    }
+    .lead {
+      font-size: 20px;
+      line-height: 1.6;
+      color: var(--muted-fg);
+      margin-top: 16px;
+      max-width: 640px;
+    }
+
+    /* ===== Card ===== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    /* ===== Grid layouts ===== */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ===== Screenshot frame ===== */
+    .screenshot-frame {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+    .screenshot-frame img { border-radius: 0; width: 100%; }
+
+    /* ===== Tag / badge ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: var(--accent-light);
+      color: var(--primary);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ===== Number bullet ===== */
+    .num-list { display: flex; flex-direction: column; gap: 16px; }
+    .num-item { display: flex; gap: 16px; align-items: flex-start; }
+    .num-bubble {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ===== Pane diagram ===== */
+    .pane-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+      .pane-row { grid-template-columns: 1fr 1fr; }
+    }
+    .pane-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .pane-box .pane-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .pane-box .pane-title { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+    .pane-box .pane-desc { font-size: 12px; color: var(--muted-fg); line-height: 1.5; }
+
+    /* ===== Cover slide extras ===== */
+    .cover-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .tag {
+      display: inline-flex;
+      padding: 5px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      font-size: 13px;
+      color: var(--muted-fg);
+      background: var(--card);
+    }
+
+    /* ===== Icon circle ===== */
+    .icon-circle {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    /* ===== Challenge / struggle item ===== */
+    .struggle-item {
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .struggle-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    /* ===== Navigation dots ===== */
+    .nav-fixed {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 100;
+    }
+    .nav-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      border: none;
+    }
+    .nav-dot:hover, .nav-dot.active { background: var(--primary); transform: scale(1.4); }
+
+    /* ===== Section accent line ===== */
+    .accent-line {
+      width: 40px; height: 3px;
+      background: var(--accent);
+      border-radius: 9999px;
+      margin-bottom: 24px;
+    }
+
+    /* ===== Footer ===== */
+    .footer-slide {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .footer-slide h2, .footer-slide h3, .footer-slide p { color: var(--primary-fg); }
+    .footer-slide .muted { color: rgba(240,244,252,0.6); font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<!-- Navigation dots -->
+<nav class="nav-fixed" aria-label="スライドナビゲーション">
+  <button class="nav-dot active" onclick="scrollToSlide(0)" title="表紙"></button>
+  <button class="nav-dot" onclick="scrollToSlide(1)" title="作った経緯"></button>
+  <button class="nav-dot" onclick="scrollToSlide(2)" title="アプリの画面"></button>
+  <button class="nav-dot" onclick="scrollToSlide(3)" title="課題解決"></button>
+  <button class="nav-dot" onclick="scrollToSlide(4)" title="工夫したポイント"></button>
+  <button class="nav-dot" onclick="scrollToSlide(5)" title="苦戦したポイント"></button>
+</nav>
+
+<!-- ========== SLIDE 1: 表紙 ========== -->
+<section class="slide" id="slide-0">
+  <span class="slide-number">01 / 06</span>
+  <div class="slide-inner">
+    <div class="eyebrow">Next.js 16 × shadcn/ui × Tailwind CSS v4</div>
+    <h1>ニュース図解</h1>
+    <p class="lead">
+      RSS フィードから最新ニュースを収集・閲覧し、<br>
+      Cursor エージェント向け図解プロンプトをワンクリックで生成する<br>
+      4ペイン Web アプリ
+    </p>
+    <div class="cover-tag-row">
+      <span class="tag">🗞️ 20+ ニュースソース</span>
+      <span class="tag">🔍 キーワードフィルター</span>
+      <span class="tag">✨ 図解プロンプト生成</span>
+      <span class="tag">🌙 ダークモード対応</span>
+      <span class="tag">📡 RSS リアルタイム取得</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 2: 作った経緯 ========== -->
+<section class="slide" id="slide-1">
+  <span class="slide-number">02 / 06</span>
+  <div class="slide-inner">
+  <div class="accent-line"></div>
+  <div class="eyebrow">Background</div>
+  <h2>作った経緯</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="icon-circle">☕</div>
+      <h3>きっかけ</h3>
+      <p>同僚とのニュース読み会を定期開催するにあたって、「今日どのニュースが旬か」を手早くチェックできるツールが必要になった。</p>
+    </div>
+    <div class="card">
+      <div class="icon-circle">😩</div>
+      <h3>既存ツールの不満</h3>
+      <p>複数のニュースサイトを個別に開いて確認するのは手間がかかる。読み会の話題選びに時間がかかりすぎていた。</p>
+    </div>
+    <div class="card">
+      <div class="icon-circle">💡</div>
+      <h3>解決策のアイデア</h3>
+      <p>RSS を一か所に集め、記事を選んだ瞬間に「図解プロンプト」を自動生成すれば、Cursor で図解を即作れる。読み会の質が上がると考えた。</p>
+    </div>
+    <div class="card">
+      <div class="icon-circle">🚀</div>
+      <h3>このアプリで実現</h3>
+      <p>NHK・朝日・Yahoo!・ITmedia など 20+ ソースを 4 ペイン UI で一元管理。記事選択→図解プロンプトコピー→Cursor 貼り付けの 3 ステップで図解完成。</p>
+    </div>
+  </div>
+  </div><!-- /.slide-inner -->
+</section>
+
+<!-- ========== SLIDE 3: アプリの画面 ========== -->
+<section class="slide" id="slide-2" style="min-height: auto; padding-top: 80px; padding-bottom: 80px;">
+  <span class="slide-number">03 / 06</span>
+  <div class="slide-inner">
+    <div class="accent-line"></div>
+    <div class="eyebrow">App Screenshots</div>
+    <h2>アプリの画面</h2>
+
+    <!-- Pane architecture diagram -->
+    <div class="pane-row">
+      <div class="pane-box">
+        <div class="pane-label">Pane 1</div>
+        <div class="pane-title">ニュースサイト</div>
+        <div class="pane-desc">カテゴリ別ソース一覧・全まとめビュー</div>
+      </div>
+      <div class="pane-box">
+        <div class="pane-label">Pane 2</div>
+        <div class="pane-title">記事一覧</div>
+        <div class="pane-desc">見出し＋スニペット・キーワード検索・ハイライト</div>
+      </div>
+      <div class="pane-box">
+        <div class="pane-label">Pane 3</div>
+        <div class="pane-title">プレビュー</div>
+        <div class="pane-desc">記事本文・画像・元 URL 表示</div>
+      </div>
+      <div class="pane-box">
+        <div class="pane-label">Pane 4</div>
+        <div class="pane-title">図解プロンプト</div>
+        <div class="pane-desc">図解タイプ選択・プロンプト自動生成・コピー</div>
+      </div>
+    </div>
+
+    <!-- Screenshots — vertical stack -->
+    <div style="display: flex; flex-direction: column; gap: 28px; margin-top: 32px;">
+      <div>
+        <p style="font-size: 12px; color: var(--muted-fg); margin-bottom: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">① 初期表示（ソース未選択）</p>
+        <div class="screenshot-frame">
+          <img src="app-full.png" alt="アプリ初期表示" loading="lazy" />
+        </div>
+      </div>
+      <div>
+        <p style="font-size: 12px; color: var(--muted-fg); margin-bottom: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">② 全まとめ — ニュース一覧取得後</p>
+        <div class="screenshot-frame">
+          <img src="app-list.png" alt="全まとめ表示" loading="lazy" />
+        </div>
+      </div>
+      <div>
+        <p style="font-size: 12px; color: var(--muted-fg); margin-bottom: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">③ 記事選択 → プレビュー＋図解プロンプト自動生成</p>
+        <div class="screenshot-frame">
+          <img src="app-article.png" alt="記事選択と図解プロンプト" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 4: 課題解決 ========== -->
+<section class="slide" id="slide-3">
+  <span class="slide-number">04 / 06</span>
+  <div class="slide-inner">
+  <div class="accent-line"></div>
+  <div class="eyebrow">Problem & Solution</div>
+  <h2>アプリで解決できる課題</h2>
+
+  <div>
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-bubble">1</div>
+        <div class="card" style="flex: 1;">
+          <h3>バラバラなニュース源をひとつの UI で管理</h3>
+          <p>NHK・朝日・Yahoo!・ITmedia・GIGAZINE など 20 以上のソースを一画面で横断。タブを何十も開く必要がなくなった。</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-bubble">2</div>
+        <div class="card" style="flex: 1;">
+          <h3>読み会の話題選びを高速化</h3>
+          <p>「全まとめ」ビューで全ソースから最新 10 件を並列取得し、pubDate 降順で一覧表示。最新トレンドを数秒で把握できる。</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-bubble">3</div>
+        <div class="card" style="flex: 1;">
+          <h3>ニュースを図解に変換するコストを限りなくゼロへ</h3>
+          <p>記事をクリックした瞬間、フローチャート・マインドマップ・タイムライン・比較表などの図解プロンプトを自動生成。Cursor に貼るだけで図解 HTML が完成する。</p>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-bubble">4</div>
+        <div class="card" style="flex: 1;">
+          <h3>自分好みにパーソナライズ</h3>
+          <p>キーワード登録でハイライト or フィルター表示。ソースのピン留め・非表示・カスタム RSS 追加で、自分だけのニュースフィードが完成する。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /.slide-inner -->
+</section>
+
+<!-- ========== SLIDE 5: 工夫したポイント ========== -->
+<section class="slide" id="slide-4">
+  <span class="slide-number">05 / 06</span>
+  <div class="slide-inner">
+  <div class="accent-line"></div>
+  <div class="eyebrow">Highlights</div>
+  <h2>工夫したポイント</h2>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="icon-circle">⚡</div>
+      <h3>並列 RSS 取得</h3>
+      <p>全まとめ表示時に全ソースの RSS を <code style="font-size:12px;background:var(--muted);padding:1px 6px;border-radius:4px;">Promise.allSettled</code> で並列フェッチ。1 つが失敗しても他は表示できる設計。</p>
+    </div>
+    <div class="card">
+      <div class="icon-circle">🎨</div>
+      <h3>4ペイン レイアウト</h3>
+      <p>shadcn/ui の Sidebar + SidebarInset を組み合わせたペイン構成。Pane 1 は全高コラプス可で、Cmd+B で開閉。</p>
+    </div>
+    <div class="card">
+      <div class="icon-circle">🤖</div>
+      <h3>図解プロンプト設計</h3>
+      <p>記事タイトル・URL・画像 URL・指示メモ・図解タイプを構造化してプロンプト化。Cursor に貼るだけで Mermaid.js 入り HTML を生成。</p>
+    </div>
+    <div class="card">
+      <div class="icon-circle">💾</div>
+      <h3>localStorage 永続化</h3>
+      <p>ピン留め・非表示・キーワード設定を localStorage に保存。リロードしても設定が維持されるユーザー体験を実現。</p>
+    </div>
+    <div class="card">
+      <div class="icon-circle">🌙</div>
+      <h3>ダークモード対応</h3>
+      <p>ライト / ダーク / システム連動の 3 択。CSS 変数（oklch カラー）で全トークンを一元管理し、テーマ切替コストを最小化。</p>
+    </div>
+    <div class="card">
+      <div class="icon-circle">🔍</div>
+      <h3>キーワード二段活用</h3>
+      <p>「ハイライト」と「フィルター」を切替可能。ハイライトは全記事を見ながら重要ニュースを可視化、フィルターは対象だけに絞る。</p>
+    </div>
+  </div>
+  </div><!-- /.slide-inner -->
+</section>
+
+<!-- ========== SLIDE 6: 苦戦したポイント ========== -->
+<section class="slide" id="slide-5">
+  <span class="slide-number">06 / 06</span>
+  <div class="slide-inner">
+  <div class="accent-line"></div>
+  <div class="eyebrow">Challenges</div>
+  <h2>苦戦したポイント</h2>
+
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+    <div class="struggle-item">
+      <div class="struggle-icon">🌐</div>
+      <div>
+        <h3>CORS と RSS フェッチ</h3>
+        <p>ブラウザから直接 RSS を取得しようとすると CORS ブロックに阻まれる。Next.js の Route Handler（サーバーサイド）で <code style="font-size:12px;background:var(--muted);padding:1px 6px;border-radius:4px;">rss-parser</code> を使うアーキテクチャに変更するまで時間がかかった。</p>
+      </div>
+    </div>
+    <div class="struggle-item">
+      <div class="struggle-icon">📄</div>
+      <div>
+        <h3>記事本文スクレイピングの精度</h3>
+        <p>cheerio でスクレイピングするとサイトごとにセレクタが違い、広告やナビゲーションが本文に混入しやすい。ヒューリスティックなテキスト抽出ロジックを試行錯誤した。</p>
+      </div>
+    </div>
+    <div class="struggle-item">
+      <div class="struggle-icon">🔄</div>
+      <div>
+        <h3>shadcn base（Base UI）への移行</h3>
+        <p>通常の Radix UI ベースの shadcn とは API が異なり、<code style="font-size:12px;background:var(--muted);padding:1px 6px;border-radius:4px;">asChild</code> が使えず <code style="font-size:12px;background:var(--muted);padding:1px 6px;border-radius:4px;">render</code> prop に書き換える必要があった。既存コードの書き直しに手間がかかった。</p>
+      </div>
+    </div>
+    <div class="struggle-item">
+      <div class="struggle-icon">🏗️</div>
+      <div>
+        <h3>Pane 4 の開閉状態設計</h3>
+        <p>記事選択で Pane 4 が自動展開し、手動で閉じた後は記事を切り替えても再展開しないという状態管理が複雑。<code style="font-size:12px;background:var(--muted);padding:1px 6px;border-radius:4px;">pane4ManuallyClosed</code> フラグと selectedItem の組み合わせで解決した。</p>
+      </div>
+    </div>
+  </div>
+  </div><!-- /.slide-inner -->
+</section>
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+  const dots = document.querySelectorAll(".nav-dot");
+
+  function scrollToSlide(index) {
+    slides[index].scrollIntoView({ behavior: "smooth" });
+  }
+
+  // Update active dot on scroll
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const index = Array.from(slides).indexOf(entry.target);
+          dots.forEach((d, i) => d.classList.toggle("active", i === index));
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+  slides.forEach((slide) => observer.observe(slide));
+</script>
+
+</body>
+</html>
